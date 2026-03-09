@@ -80,21 +80,40 @@ uvicorn app.main:app --reload
 ## 项目结构目录
 
 ~~~text
-Pycharm/
-├── FastAPIProject/
-│   ├── main.py               # FastAPI 入口
-│   ├── core/
-│   │   ├── config.py         # 配置与环境变量
-│   │   └── llm.py            # Qwen 模型封装
-│   ├── api/
-│   │   └── chat.py           # 聊天接口
-│   └── schemas/
-│       └── chat.py           # Pydantic 请求/响应模型
-├── requirements.txt		 # 依赖包
-├── CHANGELOG.md			 # 更新日志
+├── main.py               # FastAPI 入口
+├── core/
+│   ├── config.py         # 配置与环境变量
+│   └── llm.py            # Qwen 模型封装
+├── api/
+│   └── chat.py           # 聊天接口
+├── schemas/
+│   └── chat.py           # Pydantic 请求/响应模型
+├── frontend/             # Web 前端界面
+│   ├── index.html        # 聊天页面
+│   ├── css/style.css     # 样式（响应式 + 暗色模式）
+│   ├── js/config.js      # API 端点配置
+│   ├── js/app.js         # 聊天逻辑
+│   └── README.md         # 前端文档
+├── requirements.txt      # 依赖包
+├── CHANGELOG.md          # 更新日志
 └── README.md
-
 ~~~
+
+---
+
+## 🌐 前端使用
+
+项目附带完整的 Web 前端，无需任何构建工具即可直接打开：
+
+1. 启动后端：`uvicorn main:app --reload`
+2. 打开 `frontend/index.html`，或使用静态文件服务器：
+
+~~~bash
+cd frontend && python -m http.server 3000
+~~~
+
+如需修改后端地址，编辑 `frontend/js/config.js` 中的 `API_BASE_URL`。  
+详细说明见 [frontend/README.md](frontend/README.md)。
 
 
 
